@@ -1,12 +1,12 @@
 # URL Checker — async URL validation service
 
-Fullstack test assignment: REST API for asynchronous URL checking + React UI.
+Fullstack test assignment for **3205.team**: REST API for asynchronous URL checking + React UI.
 
 ## Stack
 
 | Layer | Tech |
 | --- | --- |
-| Backend | Node.js, TypeScript, Express |
+| Backend | Node.js, TypeScript, **NestJS** |
 | Frontend | React, TypeScript, Vite, Zustand |
 | Storage | In-memory (no DB) |
 | Containers | Dockerfile + docker-compose |
@@ -72,7 +72,7 @@ Open http://localhost:5173
 ```bash
 npm --prefix backend run build
 npm --prefix frontend run build
-npm --prefix backend start
+npm --prefix backend run start:prod
 ```
 
 Serve `frontend/dist` with any static server, or use Docker (below).
@@ -91,11 +91,16 @@ docker compose up --build
 ```
 backend/
   src/
-    index.ts        # Express app
-    routes.ts       # /api/jobs endpoints
-    store.ts        # in-memory job store
-    urlChecker.ts   # async HEAD worker + concurrency
-    types.ts
+    main.ts                 # NestJS bootstrap
+    app.module.ts
+    jobs/
+      jobs.module.ts
+      jobs.controller.ts    # /api/jobs endpoints
+      jobs.service.ts
+      url-checker.service.ts  # async HEAD worker + concurrency
+      job.store.ts          # in-memory store
+      dto/create-job.dto.ts
+      types.ts
 frontend/
   src/
     api.ts          # API client
